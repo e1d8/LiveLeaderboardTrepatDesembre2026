@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#fffcf4">
   <title>Classificacions · 1r Open Trepa’t</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="script.js"></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script type="module" src="script.js?v=2"></script>
 </head>
 <body>
   <main class="screen" aria-label="Classificacions del 1r Open Trepa’t">
@@ -42,6 +42,33 @@
       <noscript class="data-status" data-state="error">Activa JavaScript per a veure els resultats.</noscript>
     </div>
   </main>
+
+  <dialog id="publication-dialog" class="publication-dialog" aria-labelledby="publication-title">
+    <header class="publication-heading">
+      <h2 id="publication-title">Publicació</h2>
+      <form method="dialog">
+        <button class="publication-close" type="submit" aria-label="Tanca el panell de publicació" autofocus>×</button>
+      </form>
+    </header>
+    <p id="publication-phase" class="publication-phase" role="status"></p>
+    <p id="publication-detail" class="publication-detail" hidden></p>
+    <dl class="publication-status">
+      <div><dt>Participants</dt><dd id="publication-count">—</dd></div>
+      <div><dt>Canvis pendents</dt><dd id="publication-pending">—</dd></div>
+      <div><dt>Subscripció als participants</dt><dd id="publication-participants">—</dd></div>
+      <div><dt>Subscripció a la puntuació</dt><dd id="publication-scoring">—</dd></div>
+      <div><dt>Sincronització</dt><dd id="publication-sync">—</dd></div>
+      <div><dt>Últim canvi</dt><dd id="publication-change">—</dd></div>
+      <div><dt>Últim cicle</dt><dd id="publication-cycle">—</dd></div>
+      <div><dt>Última publicació</dt><dd id="publication-last">—</dd></div>
+      <div><dt>Pròxim cicle</dt><dd id="publication-next">—</dd></div>
+    </dl>
+    <div class="publication-actions">
+      <button id="publication-retry" type="button" hidden>Torna-ho a provar</button>
+      <button id="publication-resume" type="button" hidden>Reprén</button>
+      <button id="publication-finish" type="button" disabled>Publica i atura</button>
+    </div>
+  </dialog>
 
   <template id="ranking-row">
     <tr>

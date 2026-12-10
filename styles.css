@@ -192,3 +192,82 @@ body {
   justify-self: center;
   margin: 0;
 }
+
+.publication-dialog {
+  inline-size: min(42rem, calc(100% - 2 * var(--gutter)));
+  max-block-size: calc(100% - 2 * var(--gutter));
+  padding: clamp(1rem, 3vmin, 1.75rem);
+  border: var(--outline);
+  border-radius: clamp(.875rem, 2.1vmin, 1.5rem);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--petrol);
+  overflow: auto;
+}
+
+.publication-dialog::backdrop { background: rgb(21 32 31 / .52); }
+
+.publication-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.publication-heading h2 {
+  margin: 0;
+  color: var(--petrol);
+  font: 400 clamp(1.75rem, 5vmin, 2.75rem)/1.1 Anton, var(--font-body);
+  text-shadow: 2px 2px 0 var(--cream);
+  text-transform: uppercase;
+}
+
+.publication-close {
+  padding: 0 .4rem;
+  border: 0;
+  background: transparent;
+  color: var(--petrol);
+  font: 700 2.25rem/1 var(--font-body);
+  cursor: pointer;
+}
+
+.publication-phase { margin: .85rem 0 .45rem; color: var(--petrol); }
+.publication-detail { margin: 0 0 .65rem; font-size: .85rem; overflow-wrap: anywhere; }
+
+.publication-status {
+  margin: .7rem 0 1rem;
+  border-block-start: 1px solid var(--line);
+  font-size: clamp(.75rem, 2.7vmin, .95rem);
+}
+
+.publication-status > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .75rem;
+  align-items: baseline;
+  padding: .38rem 0;
+  border-block-end: 1px solid var(--line);
+}
+
+.publication-status dt { color: var(--muted); }
+.publication-status dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+.publication-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: .65rem;
+}
+
+.publication-actions button {
+  padding: .6em .85em;
+  border: var(--outline);
+  border-radius: .5em;
+  background: var(--cream);
+  color: var(--petrol);
+  font: inherit;
+  cursor: pointer;
+}
+
+.publication-actions button:disabled { opacity: .56; cursor: default; }
+.publication-dialog button:focus-visible { outline: var(--outline); outline-offset: 3px; }

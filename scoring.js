@@ -21,7 +21,7 @@ export function createScoring(scoringJson) {
     return blocks.reduce((sum, _, index) => sum + pointsFor(index + 1, results[index + 1]), 0);
   }
 
-  return { flashEnabled, pointsFor, total };
+  return { flashEnabled, pointsFor, total, scoringJson: JSON.stringify({ flashEnabled, blocks }) };
 }
 
 function validPoints(pair) {
