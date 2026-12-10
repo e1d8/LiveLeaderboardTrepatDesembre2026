@@ -169,6 +169,7 @@ function setStatus(message, state) {
 }
 
 const publicationDialog = document.getElementById('publication-dialog');
+const connectionIndicator = document.getElementById('connection-indicator');
 const publicationIds = ['phase', 'detail', 'count', 'pending', 'participants', 'scoring', 'sync',
   'change', 'cycle', 'last', 'next', 'retry', 'resume', 'finish'];
 const publicationFields = Object.fromEntries(publicationIds.map(id => [id, document.getElementById('publication-' + id)]));
@@ -196,6 +197,7 @@ const streams = {
 };
 
 let latestStatus = {};
+let hasSynchronized = false;
 let countdownTimer;
 
 function showDate(value) {
@@ -240,6 +242,8 @@ function renderPublicationStatus() {
 const publisher = createPublisher({
   onStatus(state) {
     latestStatus = state;
+    hasSynchronized ||= state.synchronized === true;
+    connectionIndicator.hidden = !(state.phase === 'offline' && (hasSynchronized || navigator.onLine === false));
     if (publicationDialog.open) renderPublicationStatus();
     if (!rankings) {
       const unavailable = ['error', 'unsupported', 'blocked', 'stopped'].includes(state.phase);

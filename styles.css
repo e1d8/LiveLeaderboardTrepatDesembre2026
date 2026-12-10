@@ -55,6 +55,20 @@ body {
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
 }
 
+.connection-indicator {
+  position: fixed;
+  z-index: 1;
+  inset-block-start: max(.5rem, env(safe-area-inset-top));
+  inset-inline-end: max(.5rem, env(safe-area-inset-right));
+  inline-size: .9rem;
+  block-size: .9rem;
+  border: 2px solid var(--petrol);
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 2px 2px 0 var(--petrol);
+  pointer-events: none;
+}
+
 .board {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
