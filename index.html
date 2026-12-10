@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fffcf4">
+  <title>Classificacions · 1r Open Trepa’t</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <main class="screen" aria-label="Classificacions del 1r Open Trepa’t">
+    <div class="board">
+      <div id="stage" class="stage">
+        <div id="slide" hidden>
+          <table class="ranking">
+            <caption>
+              <span class="caption-content">
+                <span class="category-name"></span>
+                <span class="page-number" hidden></span>
+              </span>
+            </caption>
+            <colgroup>
+              <col class="position-column">
+              <col>
+              <col class="points-column">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Pos.</th>
+                <th scope="col">Participant</th>
+                <th scope="col">Punts</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <p id="data-status" class="data-status" role="status"></p>
+      <noscript class="data-status" data-state="error">Activa JavaScript per a veure els resultats.</noscript>
+    </div>
+  </main>
+
+  <template id="ranking-row">
+    <tr>
+      <td><span class="rank-position"></span></td>
+      <th scope="row"><span class="participant-name" dir="auto"></span></th>
+      <td class="rank-points"></td>
+    </tr>
+  </template>
+  <template id="empty-row">
+    <tr><td class="empty-state" colspan="3"></td></tr>
+  </template>
+</body>
+</html>
