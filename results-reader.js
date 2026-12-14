@@ -42,16 +42,17 @@ function summarizeParticipant(participant, scoring) {
   return { ...participant, total, sortKey };
 }
 
+export function groupRankings(rows) {
+  return {
+    general: rankParticipants(rows),
+    femeni: rankParticipants(rows.filter(entry => entry.category === categoryLabels.femeni)),
+    masculi: rankParticipants(rows.filter(entry => entry.category === categoryLabels.masculi))
+  };
+}
+
 export function prepareRankings(participants, scoring) {
   const rows = orderedParticipants(Array.from(participants, participant => summarizeParticipant(participant, scoring)));
-  return {
-    rows,
-    rankings: {
-      general: rankParticipants(rows),
-      femeni: rankParticipants(rows.filter(entry => entry.category === categoryLabels.femeni)),
-      masculi: rankParticipants(rows.filter(entry => entry.category === categoryLabels.masculi))
-    }
-  };
+  return { rows, rankings: groupRankings(rows) };
 }
 
 async function sha256(value) {
